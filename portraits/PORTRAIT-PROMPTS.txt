@@ -1,0 +1,139 @@
+PORTRAIT PROMPTS: one per person, all in the same style
+
+How to use: paste a prompt into your image generator, then save the picture
+in this folder under the file name shown (for example hart.jpg).
+
+Every prompt shares the same backdrop, lighting, uniform and framing so the
+cards match. Only the person and their expression change.
+
+Gender is written in only where the seminar orientation (or a scenario)
+says so, and age only where the orientation gives years of service (the age
+is my estimate from those years). For everyone else the prompt leaves them
+open, so add them yourself if you want a particular look. Names are left out on purpose,
+because some of them belong to real public figures and a name can pull the
+picture toward a real face.
+
+Tip: if your generator lets you reuse a seed or a style reference, use the
+first portrait you like as the reference for the rest.
+
+========================================================================
+
+hart.jpg  |  COL Rebecca “Becca” Hart
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army colonel, a senior military attorney, in their late 40s with 23 years of service, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, steady, direct gaze and a composed, decisive expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+bell.jpg  |  LTC Marcus Bell
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army lieutenant colonel, a military attorney in their early 40s with 18 years of service, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, warm, attentive expression and an approachable half-smile. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+carter.jpg  |  SGM Denise Carter
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army sergeant major, a woman in her mid-40s with 24 years of service, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, direct, no-nonsense expression with a firm, level gaze. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+ruiz.jpg  |  CW3 Anthony “Tony” Ruiz
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army chief warrant officer three, about 40, with 17 years of service, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, calm, thoughtful expression of quiet competence. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+park.jpg  |  MAJ Allison Park
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army major, a woman who is an experienced military attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, focused, analytical expression with a polished, exacting look. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+cho.jpg  |  CPT Daniel Cho
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army captain, a young military attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, thoughtful, earnest expression, slightly reserved. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+thompson.jpg  |  CPT Maya Thompson
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army captain, a woman who is a young military attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, confident, personable expression with an easy smile. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+brooks.jpg  |  1LT Ethan Brooks
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army first lieutenant, a man in his mid-20s who is a brand-new military attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, eager, slightly uncertain expression, trying to look sure of himself. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+ellis.jpg  |  MAJ Jordan Ellis
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army major, a newly promoted military attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, energetic, reflective expression with a hopeful, open look. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+wallace.jpg  |  SFC Terrence Wallace
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army sergeant first class, a man who is a seasoned senior NCO, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, serious, proud, old-school bearing with a stern but not unkind expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+kim.jpg  |  CPT Lauren Kim
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army captain, an experienced military trial attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, calm, self-assured expression of someone peers turn to. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+davis.jpg  |  CPT Aaron Davis
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army captain, a military trial attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, confident expression with a slightly skeptical raised brow. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+martinez.jpg  |  CPT Sophia Martinez
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army captain, a military trial attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, methodical, attentive expression with a patient gaze. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+foster.jpg  |  CPT Caleb Foster
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army captain, a military trial attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, charismatic, engaging expression with a ready smile. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+patel.jpg  |  CPT Nina Patel
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army captain, a military trial attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, quiet, observant expression, reserved and focused. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+reed.jpg  |  CPT Zachary Reed
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army captain, a young military trial attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, ambitious, eager expression, leaning slightly forward. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+whitaker.jpg  |  MAJ Sarah Whitaker
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army major, a woman who is a highly experienced brigade-level military attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, calm, confident, independent expression with a relaxed posture. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+hayes.jpg  |  SFC Robert Hayes
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army sergeant first class, a senior NCO, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, steady, professional expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+lewis.jpg  |  CPT Emma Lewis
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army captain, a military attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, professional, friendly expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+johnson.jpg  |  SGT Malik Johnson
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army sergeant, a paralegal NCO, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, professional, friendly expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+nguyen.jpg  |  SGT Grace Nguyen
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army sergeant, a paralegal NCO, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, professional, attentive expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+morgan.jpg  |  SPC Tyler Morgan
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army specialist, a junior enlisted paralegal, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, neutral, professional expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+grant.jpg  |  SPC Olivia Grant
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army specialist, a junior enlisted paralegal, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, neutral, friendly expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+hill.jpg  |  PFC Benjamin Hill
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army private first class, a very junior enlisted paralegal, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, neutral, slightly earnest expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+nolan.jpg  |  MAJ Christopher “Chris” Nolan
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army major, a man who is an experienced military attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, decisive, confident expression with a strong, direct gaze. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+simmons.jpg  |  SSG Rachel Simmons
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army staff sergeant, a woman who is a capable paralegal NCO, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, steady, measured expression, attentive and composed. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+bennett.jpg  |  CPT Noah Bennett
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army captain, a military attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, professional, friendly expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+torres.jpg  |  SGT Isabella Torres
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army sergeant, a paralegal NCO, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, professional, attentive expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+green.jpg  |  SGT Marcus Green
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army sergeant, a paralegal NCO, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, professional, friendly expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+price.jpg  |  SPC Hannah Price
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army specialist, a junior enlisted paralegal, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, neutral, friendly expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+clark.jpg  |  SPC Owen Clark
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army specialist, a junior enlisted paralegal, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, neutral, professional expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+robinson.jpg  |  PFC Ava Robinson
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army private first class, a very junior enlisted paralegal, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, neutral, slightly earnest expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+chen.jpg  |  MAJ Emily Chen
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army newly promoted major, a military attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, intelligent, self-aware expression, composed with a hint of reserve. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+mckenzie.jpg  |  SSG David McKenzie
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army staff sergeant, a paralegal NCO, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, steady, professional expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+harris.jpg  |  CPT Luke Harris
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army captain, a military attorney, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, professional, friendly expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+cole.jpg  |  SGT Jasmine Cole
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army sergeant, a paralegal NCO, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, professional, friendly expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+dawson.jpg  |  SGT Eric Dawson
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army sergeant, a paralegal NCO, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, professional, attentive expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+flores.jpg  |  SPC Mia Flores
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army specialist, a junior enlisted paralegal, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, neutral, friendly expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+lee.jpg  |  SPC Jackson Lee
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army specialist, a junior enlisted paralegal, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, neutral, professional expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.
+
+evans.jpg  |  SPC Natalie Evans
+Square 1:1 photorealistic head-and-shoulders portrait of a fictional U.S. Army specialist, a junior enlisted paralegal, wearing the Army Operational Camouflage Pattern (OCP) uniform, facing the camera, neutral, slightly earnest expression. Plain deep navy blue studio backdrop with a soft warm gold rim light, even soft key light, shallow depth of field, professional official-photo framing with the eyes about one third from the top. Invented person who does not resemble any real individual. No text, no readable name tape, no unit patches, no logos, no watermark.

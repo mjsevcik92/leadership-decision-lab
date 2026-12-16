@@ -1,0 +1,13 @@
+{
+  "name": "leadership-decision-lab",
+  "version": "10.0.0",
+  "private": true,
+  "description": "Leadership Decision Lab with group sessions (pilot: Exercise 7, Who Owns It).",
+  "type": "module",
+  "scripts": {
+    "local": "node dev/local-server.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.0"
+  }
+}

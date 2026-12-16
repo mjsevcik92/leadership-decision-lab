@@ -1,0 +1,67 @@
+Leadership Decision Lab: how a group session runs
+(Pilot: Exercise 7, Who Owns It. About 45 to 60 minutes.)
+
+WHO'S WHO
+- Facilitator: runs the session from their own screen. Doesn't take a seat.
+- Four players, one per seat:
+    MAJ Jordan Ellis  - the deputy who decides. Only this player commits answers.
+    CPT Zachary Reed  - wants the case.
+    CPT Sophia Martinez - has handled records cases before.
+    CPT Lauren Kim    - knows COL Hart best, and is already busy.
+- Anyone else can join as an observer: they see the discussion and the
+  decisions, but no private notes.
+Each player needs their own computer or phone with a web browser. Nothing to
+install, no CAC, no account.
+
+BEFORE YOU START (facilitator, 5 minutes)
+1. Open the Lab's web address and press "Group session", then "Start a new
+   session". You get a six-letter room code and a join link.
+2. Put the code on the screen or send the join link to the players.
+3. Players open the same address, press "Group session", type the code and
+   pick a seat. A display name is optional: a table number is enough.
+4. When all four seats show as taken, press "Start: open the first step". Seats left empty are
+   fine: their private notes show on your screen so you can read them aloud.
+
+DURING EACH STEP (7 steps)
+1. Everyone sees the same situation and a "For the group" prompt.
+2. Each player also sees private notes marked "Only you can see this". These
+   change by step. Players say what their character would say; they don't
+   read their notes out word for word.
+3. The team talks, out loud or in the discussion box on screen.
+4. The Ellis player types the decision. Everyone watches the draft as it's
+   typed. Ellis presses the gold commit button when the team has been heard.
+5. Everyone sees what was committed and how the story answers.
+6. When you're ready to talk about it, press "Show the feedback to everyone".
+   Until then only you see it.
+7. Press the button to open the next step. If the group wants a do-over,
+   "Let Ellis change the answer" reopens the step.
+
+AT THE END
+- The last step is a private journal. Each player's journal stays on their
+  own screen and isn't sent anywhere.
+- Press "End and show the AAR". Every screen shows:
+    the exercise's own AAR, built from what Ellis committed;
+    "How the group worked": who spoke at each decision, and how many
+    captains Ellis heard from before committing;
+    "What only one seat knew": which private facts came out in the discussion
+    box before Ellis decided, and which never did. A point made only out loud
+    won't show here, so use the list as debrief questions.
+- Debrief with the question at the bottom of the AAR.
+- When you're done, press "Close the room". That erases the room's messages
+  and answers from the server and ends it on every screen. Rooms also close
+  themselves after 12 hours.
+
+IF SOMETHING GOES WRONG
+- A player's screen freezes or they close the tab: they reopen the same
+  address and press "Rejoin". Their seat is kept on that browser.
+- A player can't get back in from a different computer: press "Free seat"
+  next to their seat, and they pick it again.
+- Someone took the wrong seat: they can use "Change seat" to move to an open
+  seat or to observer.
+- Screens update every few seconds, so a short pause after a button press
+  is normal.
+
+WHAT TO KEEP OUT
+Don't type real names, real cases or anything sensitive into the discussion
+box. The room keeps only seats, optional display names, messages and Ellis's
+answers, and erases them when the room is closed.

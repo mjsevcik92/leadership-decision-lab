@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GDP Leadership Decision Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- v7: the command briefing look (fonts, background, colors). Remove this line to go back to the plain look. -->
+  <link rel="stylesheet" href="css/briefing.css">
+
+  <!-- Shared pieces: load these first -->
+  <script src="js/world-data.js" defer></script>
+  <script src="js/people-profiles.js" defer></script>
+  <script src="js/engine.js" defer></script>
+
+  <!-- Exercises: one file each. To add one, copy scenarios/TEMPLATE.js,
+       then add a line here (see README.txt). -->
+  <script src="scenarios/exercise01-core-values.js" defer></script>
+  <script src="scenarios/exercise02-aar.js" defer></script>
+  <script src="scenarios/exercise02-first-counseling.js" defer></script>
+  <script src="scenarios/exercise03-disc.js" defer></script>
+  <script src="scenarios/exercise04-what-they-see.js" defer></script>
+  <script src="scenarios/exercise05-first-90-days.js" defer></script>
+  <script src="scenarios/exercise06-review-queue.js" defer></script>
+  <script src="scenarios/exercise07-who-owns-it.js" defer></script>
+
+  <!-- The headquarters hub: load last -->
+  <script src="js/hub.js" defer></script>
+
+  <!-- Meet the OSJA landing page (profiles and portraits): load after the hub -->
+  <script src="js/landing.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+    <img class="crest" src="img/crest.svg" alt="" width="46" height="55">
+    <div>
+      <p class="eyebrow">Graduate Course Leadership Exercises</p>
+      <h1>Leadership Decision Lab</h1>
+    </div>
+    </div>
+    <div class="unit-badge">22d ID OSJA</div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-card" id="welcome">
+      <div>
+        <p class="section-label">FORT ADAMS</p>
+        <h2>Welcome to the 22d Infantry Division Office of the Staff Judge Advocate.</h2>
+        <p class="lead">Throughout the leadership curriculum, you will return to this organization, its people, and its problems.</p>
+        <p>You will make decisions, conduct conversations, respond to new information, and reflect on how your leadership choices affect people and organizations over time.</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="beginBtn">Enter the OSJA →</button>
+          <button type="button" class="secondary-button" id="meetBtn">Meet the people ↓</button>
+          <a class="secondary-button" href="group.html" title="Needs the online address of the Lab">Group session</a>
+        </div>
+      </div>
+      <aside class="principles-card">
+        <p class="section-label">THE MODEL</p>
+        <ol class="flow" aria-label="The model, in order">
+          <li><span class="flow-num">1</span><span class="flow-name">Concept</span></li>
+          <li><span class="flow-num">2</span><span class="flow-name">Vignette</span></li>
+          <li><span class="flow-num">3</span><span class="flow-name">Decision</span></li>
+          <li><span class="flow-num">4</span><span class="flow-name">Action</span></li>
+          <li><span class="flow-num">5</span><span class="flow-name">Feedback</span></li>
+          <li><span class="flow-num">6</span><span class="flow-name">Reflection</span></li>
+        </ol>
+        <p>There is rarely one perfect answer. Commit to a course of action, explain your reasoning, and examine the consequences.</p>
+      </aside>
+    </section>
+
+    <!-- MEET THE OSJA: the 40 people, with portraits. Built by js/landing.js. -->
+    <section id="castSection" class="cast-section" aria-labelledby="castHeading">
+      <div class="cast-header">
+        <div>
+          <p class="section-label">THE PEOPLE · <span id="castCount"></span></p>
+          <h2 id="castHeading">Meet the 22d ID OSJA</h2>
+          <p>Division headquarters and three brigade legal teams, laid out the way the orientation describes them. Select anyone to read their profile and see the exercises they appear in.</p>
+        </div>
+        <button type="button" class="secondary-button hidden" id="castBackToHub">← Back to headquarters</button>
+      </div>
+      <div class="cast-tools">
+        <div id="castJump" class="cast-filters" role="group" aria-label="Jump to a section"></div>
+        <label class="cast-search"><span class="visually-hidden">Search people</span>
+          <input type="search" id="castSearch" placeholder="Search by name or position">
+        </label>
+      </div>
+      <div id="castGroups"></div>
+    </section>
+
+    <!-- One person's full profile, opened from the Meet the OSJA page -->
+    <dialog id="profileDialog" class="profile-dialog" aria-labelledby="profileName">
+      <button type="button" class="profile-close" id="profileClose" aria-label="Close profile">×</button>
+      <div id="profileBody" class="profile-body"></div>
+    </dialog>
+
+    <section id="worldHub" class="hidden world-hub" aria-label="OSJA headquarters">
+      <div class="scenario-header">
+        <div>
+          <p class="section-label">FORT ADAMS · 22D INFANTRY DIVISION</p>
+          <h2>OSJA Headquarters</h2>
+          <p>Your assignment. Your colleagues. A developing organization.</p>
+        </div>
+        <div class="role-pill">Division OSJA · Three Brigades</div>
+      </div>
+      <nav class="world-nav" aria-label="Headquarters sections">
+        <button class="world-tab active" data-world-tab="overview">Overview</button>
+        <button class="world-tab" data-world-tab="directory">Personnel directory</button>
+        <button class="world-tab" data-world-tab="organization">Organization</button>
+        <button class="world-tab" data-world-tab="storylines">Ongoing situations</button>
+      </nav>
+
+      <div id="world-overview" class="world-panel">
+        <article class="story-card">
+          <p class="section-label">YOUR ASSIGNMENT</p>
+          <h3>Welcome to the division OSJA</h3>
+          <p>The office supports division headquarters and three brigade combat teams. Most assignments put you in the role of MAJ Jordan Ellis, newly arrived from the Graduate Course for a first field-grade leadership assignment. Some put you in another leader's seat; each assignment says who you play.</p>
+          <p>Recent turnover, a demanding training calendar, and competing legal requirements mean leadership decisions rarely happen in isolation. What you decide in one assignment can come back in a later one.</p>
+        </article>
+
+        <section class="stage-card board-card">
+          <p class="section-label">ASSIGNMENT BOARD</p>
+          <div id="assignmentBoard" class="assignment-grid"></div>
+          <p class="small-text">Additional assignments will appear as the curriculum develops. Your answers save automatically in this browser, so you can stop and pick up where you left off.</p>
+        </section>
+
+        <div class="stage-card">
+          <p class="section-label">HOW THE LAB WORKS</p>
+          <p><strong>Concept → Vignette → Decision → Action → Feedback → Reflection</strong></p>
+          <p>Commit to decisions, practice leadership behaviors, and reflect on competing perspectives. The characters are deliberately imperfect; no one is permanently a hero or villain.</p>
+          <p class="small-text">Saved answers stay on this computer only. <button type="button" class="link-button" id="clearProgress">Erase all saved progress</button></p>
+        </div>
+      </div>
+
+      <div id="world-directory" class="world-panel hidden">
+        <p class="small-text">Select a person to review their established role, strengths, and leadership tensions. Information comes from the orientation. <button type="button" class="link-button" id="openCastFromHub">See everyone with photos</button></p>
+        <div id="personnelGrid" class="personnel-grid"></div>
+        <article id="personDetail" class="stage-card hidden" aria-live="polite"></article>
+      </div>
+
+      <div id="world-organization" class="world-panel hidden">
+        <article class="stage-card">
+          <p class="section-label">DIVISION OSJA</p>
+          <h3>Organization at a glance</h3>
+          <div id="orgSections"></div>
+          <p class="small-text">The orientation identifies section and brigade personnel; this view groups them by office rather than asserting additional reporting relationships.</p>
+        </article>
+      </div>
+
+      <div id="world-storylines" class="world-panel hidden">
+        <article class="stage-card">
+          <p class="section-label">RECURRING LEADERSHIP CHALLENGES</p>
+          <h3>Issues that will evolve</h3>
+          <p class="small-text">As you complete assignments, what you decided is recorded here and carried into later assignments.</p>
+          <div id="storylineGrid" class="personnel-grid"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- The scenario player draws each scenario here from its file. -->
+    <section id="scenarioSection" class="hidden"></section>
+  </main>
+
+  <footer>Graduate Course · Leadership Decision Lab · 22d Infantry Division OSJA</footer>
+</body>
+</html>

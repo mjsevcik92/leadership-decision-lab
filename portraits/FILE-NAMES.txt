@@ -1,0 +1,48 @@
+PORTRAITS: one picture per person
+
+Save each portrait in this folder with the file name below.
+Square pictures work best (for example 800 x 800). JPG is preferred;
+a PNG with the same name (for example hart.png) also works.
+Until a file is here, the card shows the person's initials.
+PORTRAIT-PROMPTS.txt has a matching image-generator prompt for each person.
+
+hart.jpg        COL Rebecca “Becca” Hart
+bell.jpg        LTC Marcus Bell
+carter.jpg      SGM Denise Carter
+ruiz.jpg        CW3 Anthony “Tony” Ruiz
+park.jpg        MAJ Allison Park
+cho.jpg         CPT Daniel Cho
+thompson.jpg    CPT Maya Thompson
+brooks.jpg      1LT Ethan Brooks
+ellis.jpg       MAJ Jordan Ellis
+wallace.jpg     SFC Terrence Wallace
+kim.jpg         CPT Lauren Kim
+davis.jpg       CPT Aaron Davis
+martinez.jpg    CPT Sophia Martinez
+foster.jpg      CPT Caleb Foster
+patel.jpg       CPT Nina Patel
+reed.jpg        CPT Zachary Reed
+whitaker.jpg    MAJ Sarah Whitaker
+hayes.jpg       SFC Robert Hayes
+lewis.jpg       CPT Emma Lewis
+johnson.jpg     SGT Malik Johnson
+nguyen.jpg      SGT Grace Nguyen
+morgan.jpg      SPC Tyler Morgan
+grant.jpg       SPC Olivia Grant
+hill.jpg        PFC Benjamin Hill
+nolan.jpg       MAJ Christopher “Chris” Nolan
+simmons.jpg     SSG Rachel Simmons
+bennett.jpg     CPT Noah Bennett
+torres.jpg      SGT Isabella Torres
+green.jpg       SGT Marcus Green
+price.jpg       SPC Hannah Price
+clark.jpg       SPC Owen Clark
+robinson.jpg    PFC Ava Robinson
+chen.jpg        MAJ Emily Chen
+mckenzie.jpg    SSG David McKenzie
+harris.jpg      CPT Luke Harris
+cole.jpg        SGT Jasmine Cole
+dawson.jpg      SGT Eric Dawson
+flores.jpg      SPC Mia Flores
+lee.jpg         SPC Jackson Lee
+evans.jpg       SPC Natalie Evans
