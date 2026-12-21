@@ -291,7 +291,7 @@ function gShowHome(message) {
         <h2>Play an exercise together, each on your own screen.</h2>
         <p class="lead">One person facilitates. Everyone else joins with the room code and takes a seat in the scenario.</p>
         <p>Each seat sees private notes the others don't. The group talks it through in the discussion box, and the AAR at the end shows what was decided and what information came out along the way.</p>
-        <p class="small-text">Two group exercises: The Surge, where all four seats make and commit their own decisions, and Exercise 7, Who Owns It, where MAJ Ellis decides for the group.</p>
+        <p class="small-text">Three group exercises: The Surge and The Packet That Went Out Wrong, where all four seats make and commit their own decisions, and Exercise 7, Who Owns It, where MAJ Ellis decides for the group.</p>
       </div>
       <aside class="principles-card g-join-card">
         <p class="section-label">JOIN A SESSION</p>
@@ -320,6 +320,12 @@ function gShowHome(message) {
           <h4>The Surge</h4>
           <p>2d Brigade deploys in twelve days. LTC Bell and three BJAs each decide what their teams can really give, and each gets their own feedback and scorecard. Four seats, 60 to 75 minutes.</p>
           <button type="button" class="primary-button" data-create="g01-the-surge">Start The Surge</button>
+        </div>
+        <div class="e-start">
+          <p class="section-label">GROUP EXERCISE 2 · EVERY SEAT DECIDES</p>
+          <h4>The Packet That Went Out Wrong</h4>
+          <p>A separation packet reached the 2d Brigade commander with another Soldier's records in it. MAJ Nolan, SSG Simmons, CPT Bennett and SGT Torres each answer for their part. Four seats, 60 to 75 minutes.</p>
+          <button type="button" class="primary-button" data-create="g02-the-packet">Start The Packet</button>
         </div>
         <div class="e-start">
           <p class="section-label">EXERCISE 7 · ONE DECIDER</p>

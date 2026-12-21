@@ -1,8 +1,8 @@
 {
   "name": "leadership-decision-lab",
-  "version": "11.0.0",
+  "version": "12.0.0",
   "private": true,
-  "description": "Leadership Decision Lab with group sessions (The Surge and Exercise 7, Who Owns It).",
+  "description": "Leadership Decision Lab with group sessions (The Surge, The Packet and Exercise 7, Who Owns It).",
   "type": "module",
   "scripts": {
     "local": "node dev/local-server.mjs"

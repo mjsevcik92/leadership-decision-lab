@@ -85,6 +85,7 @@ export default {
   title: "The Surge",
   topics: "Competing priorities • Honest capacity • Asking for help • Leading through NCOs",
   minutes: "60 to 75",
+  summaryTitle: "Who carried the surge",
   blurb: "2d Brigade deploys in twelve days, and the CG wants its legal work done before it leaves. LTC Bell has the lead; three BJAs decide what their teams can really give.",
 
   seats: [

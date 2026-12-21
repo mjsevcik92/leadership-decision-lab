@@ -16,9 +16,10 @@
 
 import { createHash } from "node:crypto";
 import surge from "./scenarios/g01-the-surge.mjs";
+import packet from "./scenarios/g02-the-packet.mjs";
 import { stripTags } from "./ensemble-kit.mjs";
 
-export const ENSEMBLES = { [surge.id]: surge };
+export const ENSEMBLES = { [surge.id]: surge, [packet.id]: packet };
 export const isEnsemble = (id) => Object.prototype.hasOwnProperty.call(ENSEMBLES, id);
 export const seatIds = (id) => ENSEMBLES[id].seats.map(s => s.id);
 export const commitId = (stepId, seat) => `${stepId}__${seat}`;
@@ -96,7 +97,7 @@ export function buildView(def, state, commits, drafts, holders, viewer) {
   const mySeat = def.seats.find(s => s.id === role);
 
   const view = {
-    id: def.id, exercise: def.exercise, title: def.title, topics: def.topics, minutes: def.minutes, blurb: def.blurb,
+    id: def.id, exercise: def.exercise, title: def.title, topics: def.topics, minutes: def.minutes, blurb: def.blurb, summaryTitle: def.summaryTitle || "How the group did",
     situation: def.situation, context: def.context,
     seats: def.seats.map(s => ({ id: s.id, person: s.person, title: s.title, job: s.job })),
     stepList: def.steps.map(s => ({ id: s.id, title: stripTags(s.title), final: Boolean(s.final) })),

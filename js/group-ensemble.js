@@ -407,7 +407,7 @@ function eRenderAAR(main, facilitator) {
   main.innerHTML = `
     <section class="stage-card summary-card">
       <p class="section-label">GROUP AAR · ${gEsc(view.exercise.toUpperCase())} · ${gEsc(view.title.toUpperCase())}</p>
-      <h3>Who carried the surge</h3>
+      <h3>${gEsc(view.summaryTitle || "How the group did")}</h3>
       ${view.groupSummary || ""}
     </section>
     <section class="stage-card">

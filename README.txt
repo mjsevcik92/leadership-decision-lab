@@ -1,4 +1,4 @@
-Leadership Decision Lab — World Hub v11 (adds The Surge, a group exercise where every seat decides)
+Leadership Decision Lab — World Hub v12 (two group exercises where every seat decides)
 
 HOW TO OPEN
 Unzip the folder and keep its folders together (css, js, scenarios, portraits,
@@ -6,6 +6,21 @@ img, fonts). Open index.html in Chrome. No server or internet connection needed.
 All 40 portraits are already in the portraits folder, so there's nothing to copy.
 The solo Lab works exactly as before. Only the group session needs the Lab to be
 online (see below).
+
+NEW IN v12
+- Group exercise 2, The Packet That Went Out Wrong: every seat decides. A
+  separation packet reached the 2d Brigade commander with the wrong date and
+  another Soldier's counseling statements. Four seats: MAJ Nolan (the BJA,
+  who sent it around the NCOIC), SSG Simmons (the NCOIC whose quality check
+  was skipped), CPT Bennett (initialed the legal review after noticing the
+  dates) and SGT Torres (prepared it and flagged the folder in the tracker).
+  Three decision points: the commander's call and the 0830 meeting, the fix
+  and a second rush packet, and the NCOIC conversation. Topics: owning a
+  mistake, blame-free inquiry, the NCO channel and speaking up. It draws on
+  the orientation's "2d Brigade friction" storyline; there is no facilitator
+  guide for it yet.
+- New files: netlify/lib/scenarios/g02-the-packet.mjs and
+  dev/simulate-packet.mjs.
 
 NEW IN v11
 - Group exercise 1, The Surge: every seat decides. 2d Brigade deploys in
@@ -64,7 +79,8 @@ Needs Node.js 20 or newer. In this folder run:
 Then open http://localhost:8888/group.html in several browser windows (use
 private windows so each one is a different player). "node dev/simulate.mjs"
 runs the 6-player test of Who Owns It, and "node dev/simulate-surge.mjs"
-runs the 4-seat test of The Surge.
+runs the 4-seat test of The Surge, and "node dev/simulate-packet.mjs" the
+4-seat test of The Packet That Went Out Wrong.
 
 PUTTING IT ONLINE
 The live Lab is a Netlify site connected to the private GitHub repository

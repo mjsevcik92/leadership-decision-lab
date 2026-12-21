@@ -1,9 +1,12 @@
 Leadership Decision Lab: how a group session runs
 
-There are two group exercises. The facilitator picks one when starting a
+There are three group exercises. The facilitator picks one when starting a
 session:
 - The Surge (Group exercise 1): every seat decides and is assessed. About 60
   to 75 minutes. See "THE SURGE" below.
+- The Packet That Went Out Wrong (Group exercise 2): every seat decides and
+  is assessed. About 60 to 75 minutes. It runs exactly like The Surge; see
+  "THE PACKET" below for its seats.
 - Who Owns It (Exercise 7): MAJ Ellis decides for the group. About 45 to 60
   minutes. The rest of this guide, from "WHO'S WHO", describes it.
 
@@ -36,6 +39,18 @@ answers, how the group talked, and which private facts came out before the
 seat that knew them committed. Each player sees their own scorecard; you see
 all four. The scorecards check keywords and choices, so use each line as a
 debrief question, not a grade.
+
+THE PACKET: SEATS AND STEPS
+Seats: MAJ Chris Nolan (2d Brigade judge advocate), SSG Rachel Simmons
+(NCOIC), CPT Noah Bennett (deputy, did the legal review) and SGT Isabella
+Torres (paralegal, prepared the packet). Each knows one piece of how the
+packet left the office; the AAR shows whose piece came out on Monday.
+Steps: the commander's call and the 0830 meeting, the fix (with a second
+rush packet already in motion), and Wednesday's NCOIC conversation, then
+each seat's own AAR. The buttons and screens are the same as The Surge's.
+Players in the NCO and junior seats are assessed on speaking up and
+owning their part, so it works well to put students in seats they don't
+usually hold.
 
 EXERCISE 7, WHO OWNS IT
 
