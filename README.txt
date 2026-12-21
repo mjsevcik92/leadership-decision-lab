@@ -1,4 +1,4 @@
-Leadership Decision Lab — World Hub v10 (adds a group session pilot)
+Leadership Decision Lab — World Hub v11 (adds The Surge, a group exercise where every seat decides)
 
 HOW TO OPEN
 Unzip the folder and keep its folders together (css, js, scenarios, portraits,
@@ -7,7 +7,33 @@ All 40 portraits are already in the portraits folder, so there's nothing to copy
 The solo Lab works exactly as before. Only the group session needs the Lab to be
 online (see below).
 
-NEW IN v10
+NEW IN v11
+- Group exercise 1, The Surge: every seat decides. 2d Brigade deploys in
+  twelve days and the CG wants its legal readiness station run and its
+  pending UCMJ actions and separations closed first. Four seats: LTC Bell
+  (leads the surge), MAJ Whitaker (1st Brigade, the team that always says
+  yes), MAJ Nolan (2d Brigade, deploying, fixes things alone) and MAJ Chen
+  (3d Brigade, new, with a tired team). At each of three decision points
+  every seat commits its own answer; nobody sees another seat's answer
+  until the facilitator shows them. Each player gets their own feedback and,
+  at the end, their own scorecard ("what an observer would look for"); the
+  facilitator sees all four. The group AAR shows who carried the surge,
+  which private facts came out in time, and every seat's own AAR answers.
+  The story draws on four orientation storylines: headquarters and brigades,
+  1st Brigade's success problem, 2d Brigade friction and 3d Brigade trust.
+  There is no facilitator guide for it yet.
+- The Surge's story, private notes and feedback rules live on the server
+  (netlify/lib/scenarios/g01-the-surge.mjs), not in the page, so a player
+  can't read another seat's notes or the scoring rules from the page code.
+  Edit that file to change the story or the keywords; it works like the
+  solo scenario files.
+- The facilitator now picks the exercise when starting a session: The Surge
+  or Who Owns It. Who Owns It works as before.
+- New files: js/group-ensemble.js, netlify/lib/ensemble.mjs,
+  netlify/lib/ensemble-kit.mjs, netlify/lib/scenarios/g01-the-surge.mjs and
+  dev/simulate-surge.mjs (a 4-seat test of the server).
+
+WHAT WAS NEW IN v10
 - Group session (pilot, Exercise 7 only): several people on different
   computers play Who Owns It together. One person is the facilitator; up to
   four players take the seats of MAJ Ellis, CPT Reed, CPT Martinez and CPT Kim,
@@ -37,12 +63,15 @@ Needs Node.js 20 or newer. In this folder run:
   npm run local
 Then open http://localhost:8888/group.html in several browser windows (use
 private windows so each one is a different player). "node dev/simulate.mjs"
-runs the 6-player test against the local server.
+runs the 6-player test of Who Owns It, and "node dev/simulate-surge.mjs"
+runs the 4-seat test of The Surge.
 
-PUTTING IT ONLINE (step 2, not done yet)
-Deploy this folder to Netlify as a site. Netlify reads netlify.toml,
-installs @netlify/blobs and runs the room server at /api/room. No other
-settings are needed.
+PUTTING IT ONLINE
+The live Lab is a Netlify site connected to the private GitHub repository
+leadership-decision-lab. Every change pushed to its main branch publishes
+the site within a minute or two. Netlify reads netlify.toml, installs
+@netlify/blobs and runs the room server at /api/room. Avoid publishing while
+a group session is running.
 
 WHAT WAS NEW IN v9
 - Exercise 7, Who Owns It (delegation): you play MAJ Jordan Ellis four

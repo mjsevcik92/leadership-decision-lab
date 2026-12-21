@@ -40,11 +40,16 @@ const G = {
   pickName: "",
   lastFeedCount: -1,
   posts: [],             // every discussion message so far
-  cursor: ""             // the last message the server sent us
+  cursor: "",            // the last message the server sent us
+  ens: null,             // every-seat exercises: this screen's view from the server
+  ensHash: ""            // so an unchanged view isn't sent again
 };
 
 // Takes a snapshot from the server and adds its new messages to the ones we have.
 function gMerge(snap) {
+  if (snap.ensemble) {
+    if (snap.ens) { G.ens = snap.ens; G.ensHash = snap.ensHash; }
+  } else { G.ens = null; G.ensHash = ""; }
   const seen = new Set(G.posts.map(p => p.key));
   (snap.messages || []).forEach(m => { if (!seen.has(m.key)) G.posts.push(m); });
   G.posts.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
@@ -55,8 +60,15 @@ function gMerge(snap) {
   G.snap = snap;
   return snap;
 }
-async function gRefresh() { gMerge(await gCall("poll", { since: G.cursor })); }
-function gResetRoom() { G.posts = []; G.cursor = ""; G.snap = null; G.drafts = {}; G.lastFeedCount = -1; }
+async function gRefresh() { gMerge(await gCall("poll", { since: G.cursor, haveView: G.ensHash })); }
+function gResetRoom() { G.posts = []; G.cursor = ""; G.snap = null; G.drafts = {}; G.lastFeedCount = -1; G.ens = null; G.ensHash = ""; if (typeof E !== "undefined") E.drafts = {}; }
+const gEnsemble = () => Boolean(G.snap && G.snap.ensemble);
+// The seats of this room's exercise, whichever kind it is.
+function gSeatList() {
+  if (gEnsemble()) return G.ens ? G.ens.seats : [];
+  const group = gGroup();
+  return group ? group.seats : [];
+}
 
 /* ---------------- small helpers ---------------- */
 
@@ -158,6 +170,7 @@ function gSeatInfo(id) {
 }
 function gSeatName(id) {
   if (id === "facilitator") return "Facilitator";
+  if (gEnsemble()) { const s = gSeatList().find(x => x.id === id); return s ? s.title : "Observer"; }
   const seat = gSeatInfo(id);
   return seat ? seat.title : "Observer";
 }
@@ -183,7 +196,7 @@ function gStartPolling() {
     if (!G.inFlight) {
       G.inFlight = true;
       try {
-        gMerge(await gCall("poll", { since: G.cursor }));
+        gMerge(await gCall("poll", { since: G.cursor, haveView: G.ensHash }));
         G.failures = 0;
         gConnection(true);
         gRender();
@@ -277,8 +290,8 @@ function gShowHome(message) {
         <p class="section-label">GROUP SESSION · PILOT</p>
         <h2>Play an exercise together, each on your own screen.</h2>
         <p class="lead">One person facilitates. Everyone else joins with the room code and takes a seat in the scenario.</p>
-        <p>Each seat sees private notes the others don't. The team talks it through, and the person playing MAJ Ellis commits each decision for the group. The AAR at the end shows what the group decided and what information came out along the way.</p>
-        <p class="small-text">Pilot exercise: Exercise 7, Who Owns It. Seats: MAJ Ellis, CPT Reed, CPT Martinez and CPT Kim, plus any number of observers.</p>
+        <p>Each seat sees private notes the others don't. The group talks it through in the discussion box, and the AAR at the end shows what was decided and what information came out along the way.</p>
+        <p class="small-text">Two group exercises: The Surge, where all four seats make and commit their own decisions, and Exercise 7, Who Owns It, where MAJ Ellis decides for the group.</p>
       </div>
       <aside class="principles-card g-join-card">
         <p class="section-label">JOIN A SESSION</p>
@@ -293,15 +306,28 @@ function gShowHome(message) {
       <p class="section-label">PICK UP WHERE YOU LEFT OFF</p>
       <div class="g-resume">
         ${resumeFac.map(code => `<button type="button" class="secondary-button" data-resume-fac="${gEsc(code)}">Facilitate room ${gEsc(code)}</button>`).join("")}
-        ${resumeSeats.map(([code, s]) => `<button type="button" class="secondary-button" data-resume-seat="${gEsc(code)}">Rejoin room ${gEsc(code)}${s.role ? " as " + gEsc(gSeatName(s.role)) : ""}</button>`).join("")}
+        ${resumeSeats.map(([code, s]) => `<button type="button" class="secondary-button" data-resume-seat="${gEsc(code)}">Rejoin room ${gEsc(code)}${s.title || s.role ? " as " + gEsc(s.title || gSeatName(s.role)) : ""}</button>`).join("")}
       </div>
     </section>` : ""}
 
     <section class="stage-card">
       <p class="section-label">FACILITATORS</p>
       <h3>Run a session</h3>
-      <p>Start a room, share the code, and wait for players to take their seats. You open each step, decide when the group sees the feedback, and end the session to show the AAR. Plan on 45 to 60 minutes for four players.</p>
-      <button type="button" class="primary-button" id="gCreateBtn">Start a new session</button>
+      <p>Pick the exercise, then share the code and wait for players to take their seats. You open each step, decide when the group sees the feedback, and end the session to show the AAR.</p>
+      <div class="e-start-grid">
+        <div class="e-start">
+          <p class="section-label">GROUP EXERCISE 1 · EVERY SEAT DECIDES</p>
+          <h4>The Surge</h4>
+          <p>2d Brigade deploys in twelve days. LTC Bell and three BJAs each decide what their teams can really give, and each gets their own feedback and scorecard. Four seats, 60 to 75 minutes.</p>
+          <button type="button" class="primary-button" data-create="g01-the-surge">Start The Surge</button>
+        </div>
+        <div class="e-start">
+          <p class="section-label">EXERCISE 7 · ONE DECIDER</p>
+          <h4>Who Owns It</h4>
+          <p>A high-visibility case arrives. The captains each know something; MAJ Ellis's player commits every decision for the group. Four seats, 45 to 60 minutes.</p>
+          <button type="button" class="secondary-button" data-create="s07-who-owns-it" id="gCreateBtn">Start Who Owns It</button>
+        </div>
+      </div>
       <p class="form-error hidden" id="gCreateError" role="alert"></p>
       <p class="small-text">Nothing about players is stored except their seat and an optional display name. Rooms close automatically after 12 hours, and you can close one sooner.</p>
     </section>
@@ -319,20 +345,19 @@ function gShowHome(message) {
     if (saved) { gResumeSeat(code); return; }
     gOpenPick(code);
   });
-  $("gCreateBtn").addEventListener("click", async () => {
-    const button = $("gCreateBtn");
-    button.disabled = true;
+  document.querySelectorAll("[data-create]").forEach(button => button.addEventListener("click", async () => {
+    document.querySelectorAll("[data-create]").forEach(b => { b.disabled = true; });
     try {
-      const result = await gCall("create", { scenario: "s07-who-owns-it" });
+      const result = await gCall("create", { scenario: button.dataset.create });
       gSaveLocal(d => { d.fac[result.code] = result.facKey; });
       gOpenFacilitator(result.code, result.facKey);
     } catch (err) {
       const errorEl = $("gCreateError");
       errorEl.textContent = err.code === "offline" ? "Can't reach the session server. Group sessions need the online address of the Lab." : err.message;
       errorEl.classList.remove("hidden");
-      button.disabled = false;
+      document.querySelectorAll("[data-create]").forEach(b => { b.disabled = false; });
     }
-  });
+  }));
   document.querySelectorAll("[data-resume-fac]").forEach(b => b.addEventListener("click", () => {
     const code = b.dataset.resumeFac;
     gOpenFacilitator(code, gLocal().fac[code]);
@@ -368,19 +393,21 @@ async function gOpenPick(code, message) {
     gShowHome(err.code === "offline" ? "Can't reach the session server. Check the connection, or open the Lab from its web address." : err.message);
     return;
   }
-  const group = gGroup();
+  if (!gEnsemble() && !gGroup()) { gShowHome("This room uses an exercise this page doesn't have. Reload the page and try again."); return; }
+  const seatList = gSeatList();
+  const exerciseLabel = gEnsemble() ? `${G.ens.exercise} · ${G.ens.title}` : `${exerciseName(gScenario())} · ${gScenario().title}`;
   const drawPick = (note) => {
     const seats = G.snap.seats;
     $("gApp").innerHTML = `
       <section class="stage-card">
-        <p class="section-label">ROOM ${gEsc(code)} · ${gEsc(exerciseName(gScenario()).toUpperCase())} · ${gEsc(gScenario().title.toUpperCase())}</p>
+        <p class="section-label">ROOM ${gEsc(code)} · ${gEsc(exerciseLabel.toUpperCase())}</p>
         <h3>Take a seat</h3>
         ${note || message ? `<p class="form-error">${gEsc(note || message)}</p>` : ""}
-        <p>Each seat sees its own private notes. Pick one that's open. If all four are taken, join as an observer.</p>
+        <p>Each seat sees its own private notes${gEnsemble() ? " and makes its own decisions" : ""}. Pick one that's open. If all four are taken, join as an observer.</p>
         <label for="gNameInput">Display name (optional, shown to the group)</label>
         <input id="gNameInput" maxlength="30" autocomplete="off" value="${gEsc(G.pickName)}" placeholder="For example: Table 2, or a first name">
         <div class="g-seat-grid">
-          ${group.seats.map(s => {
+          ${seatList.map(s => {
             const taken = Boolean(seats[s.id]);
             return `<button type="button" class="g-seat${taken ? " taken" : ""}" data-seat="${s.id}" ${taken ? "disabled" : ""}>
               <span class="g-seat-initials">${gEsc(initials(s.title))}</span>
@@ -405,7 +432,8 @@ async function gOpenPick(code, message) {
       try {
         const result = await gCall("join", { role: b.dataset.seat, name: G.pickName });
         G.seat = { playerId: result.playerId, playerKey: result.playerKey };
-        gSaveLocal(d => { d.seats[code] = { ...G.seat, role: result.role }; });
+        const taken = seatList.find(s => s.id === result.role);
+        gSaveLocal(d => { d.seats[code] = { ...G.seat, role: result.role, title: taken ? taken.title : "Observer" }; });
         gOpenPlayer(code);
       } catch (err) {
         try { gResetRoom(); gMerge(await gCall("poll")); } catch (e) { /* keep the old view */ }
@@ -511,13 +539,13 @@ function gWireFields(box, values, onChange) {
 /* ---------------- the discussion ---------------- */
 
 function gFeedHTML(stepIndex) {
-  const scenario = gScenario();
+  const stepTitles = gEnsemble() ? G.ens.stepList.map(s => s.title) : gScenario().steps.map(s => s.title);
   const posts = (G.snap.posts || []).filter(p => G.feedAll || p.step === stepIndex);
   if (!posts.length) return `<p class="small-text g-feed-empty">${G.feedAll ? "No messages yet." : "No messages on this step yet. Say what you know."}</p>`;
   let lastStep = -1;
   return posts.map(p => {
     const header = G.feedAll && p.step !== lastStep
-      ? `<p class="g-feed-step">${gEsc(stripTags((scenario.steps[p.step] || {}).title || ""))}</p>` : "";
+      ? `<p class="g-feed-step">${gEsc(stripTags(stepTitles[p.step] || ""))}</p>` : "";
     lastStep = p.step;
     const mine = G.seat && p.by === G.seat.playerId;
     return `${header}<div class="g-post${mine ? " mine" : ""}${p.role === "facilitator" ? " fac" : ""}">
@@ -570,10 +598,9 @@ function gUpdateFeed(stepIndex) {
 }
 
 function gRosterHTML() {
-  const group = gGroup();
   const seats = G.snap.seats;
   const byId = Object.fromEntries(G.snap.players.map(p => [p.id, p]));
-  const rows = group.seats.map(s => {
+  const rows = gSeatList().map(s => {
     const holder = byId[seats[s.id]];
     return `<li><span class="g-dot ${holder ? (holder.online ? "on" : "away") : "empty"}"></span>
       <strong>${gEsc(s.title)}</strong> ${holder ? (holder.name ? `<span>${gEsc(holder.name)}</span>` : "") : `<em>open</em>`}</li>`;
@@ -843,9 +870,9 @@ function gOpenFacilitator(code, facKey) {
 }
 
 async function gControl(type, extra = {}) {
-  const scenario = gScenario();
+  const stepCount = gEnsemble() ? G.ens.stepList.length : gScenario().steps.length;
   try {
-    gMerge(await gCall("control", { type, stepCount: scenario.steps.length, since: G.cursor, ...extra }));
+    gMerge(await gCall("control", { type, stepCount, since: G.cursor, haveView: G.ensHash, ...extra }));
     gRender();
   } catch (err) { gHandleError(err, false); }
 }
@@ -1063,6 +1090,12 @@ function gRenderAAR(main, facilitator) {
 
 function gRender() {
   if (!G.snap) return;
+  if (gEnsemble()) {
+    if (!G.ens) return;
+    if (G.mode === "player") eRenderPlayer();
+    else if (G.mode === "facilitator") eRenderFacilitator();
+    return;
+  }
   if (!gScenario() || !gGroup()) { gShowEnded("This room uses an exercise this page doesn't have."); return; }
   if (G.mode === "player") gRenderPlayer();
   else if (G.mode === "facilitator") gRenderFacilitator();

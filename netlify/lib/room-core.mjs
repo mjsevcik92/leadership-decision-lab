@@ -17,6 +17,9 @@
      r/CODE/m/TIME-RANDOM           one discussion message
      r/CODE/draft                   the Ellis player's answer as it's typed
      r/CODE/c/STEP/TIME-ID          a committed decision; the earliest one counts
+   Exercises where every seat decides (see ensemble.mjs) also use:
+     r/CODE/d/SEAT                  that seat's answer as it's typed
+     r/CODE/c/STEP__SEAT/TIME-ID    that seat's committed answer for a step
 
    Nothing here stores a real name: a seat and an optional display name
    the player types. Rooms close 12 hours after they're created, and the
@@ -24,9 +27,11 @@
    ========================================= */
 
 import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
+import { ENSEMBLES, isEnsemble, seatIds, commitId, validateCommit, buildView, viewHash } from "./ensemble.mjs";
 
 export const SEATS = ["ellis", "reed", "martinez", "kim"];
-const ALL_ROLES = [...SEATS, "observer"];
+const seatsFor = (scenario) => (isEnsemble(scenario) ? seatIds(scenario) : SEATS);
+const rolesFor = (scenario) => [...seatsFor(scenario), "observer"];
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const ROOM_HOURS = 12;
 const ONLINE_MS = 45 * 1000;
@@ -37,7 +42,7 @@ const MAX_POST = 600;
 const MAX_FIELD = 4000;
 const MAX_NAME = 30;
 const MAX_STEPS = 30;
-const SCENARIOS = ["s07-who-owns-it"];
+const SCENARIOS = ["s07-who-owns-it", ...Object.keys(ENSEMBLES)];
 
 class HttpError extends Error {
   constructor(status, code, message) { super(message); this.status = status; this.code = code; }
@@ -90,7 +95,8 @@ const K = {
   seatPrefix: (c, role) => `r/${c}/seat/${role}/`,
   message: (c, ms, id) => `r/${c}/m/${stamp(ms)}-${id}`,
   commit: (c, step, ms, id) => `r/${c}/c/${step}/${stamp(ms)}-${id}`,
-  commitPrefix: (c, step) => `r/${c}/c/${step}/`
+  commitPrefix: (c, step) => `r/${c}/c/${step}/`,
+  seatDraft: (c, seat) => `r/${c}/d/${seat}`
 };
 
 async function listKeys(store, prefix) {
@@ -128,9 +134,9 @@ function requireFacilitator(meta, body) {
 }
 
 // Who holds each seat: the earliest claim. Takes a list of all seat keys.
-function holdersFrom(seatKeys, code, playerIds) {
+function holdersFrom(seatKeys, code, playerIds, seats) {
   const holders = {};
-  for (const role of SEATS) {
+  for (const role of seats) {
     const prefix = K.seatPrefix(code, role);
     const claims = seatKeys.filter(k => k.startsWith(prefix)).map(claimOf)
       .filter(c => !playerIds || playerIds.has(c.id))
@@ -140,11 +146,11 @@ function holdersFrom(seatKeys, code, playerIds) {
   return holders;
 }
 
-async function seatHolders(store, code) {
-  return holdersFrom(await listKeys(store, `r/${code}/seat/`), code, null);
+async function seatHolders(store, code, meta) {
+  return holdersFrom(await listKeys(store, `r/${code}/seat/`), code, null, seatsFor(meta.scenario));
 }
 
-function roleOf(holders, id) { return SEATS.find(s => holders[s] === id) || "observer"; }
+function roleOf(holders, id) { return Object.keys(holders).find(s => holders[s] === id) || "observer"; }
 
 /* Claims a seat. Writes a claim, waits a moment, then checks whether it is
    the earliest. If not, it withdraws. Safe when several people try at once. */
@@ -174,9 +180,9 @@ async function markSeen(store, code, playerId) {
   await Promise.all(old.map(k => store.delete(k)));
 }
 
-async function requireEllis(store, code, body) {
+async function requireEllis(store, code, body, meta) {
   const player = await requirePlayer(store, code, body);
-  const holders = await seatHolders(store, code);
+  const holders = await seatHolders(store, code, meta);
   if (holders.ellis !== player.id) fail(403, "not_ellis", "Only the MAJ Ellis player commits decisions.");
   return player;
 }
@@ -203,15 +209,16 @@ async function sweep(store) {
 
 /* Everything a screen needs in one answer. `since` is the last message
    key the screen already has, so each check fetches only new messages. */
-async function snapshot(store, code, meta, viewer, since) {
+async function snapshot(store, code, meta, viewer, since, haveView) {
   const prefix = K.room(code);
   const keys = await listKeys(store, prefix);
   const rest = keys.map(k => k.slice(prefix.length));
+  const ensemble = isEnsemble(meta.scenario);
 
   const playerIds = rest.filter(k => k.startsWith("p/")).map(k => k.slice(2));
   const players = await Promise.all(playerIds.map(id => store.get(K.player(code, id), { type: "json" })));
   const known = new Set(playerIds);
-  const holders = holdersFrom(keys.filter(k => k.startsWith(`${prefix}seat/`)), code, known);
+  const holders = holdersFrom(keys.filter(k => k.startsWith(`${prefix}seat/`)), code, known, seatsFor(meta.scenario));
 
   const lastSeen = {};
   rest.filter(k => k.startsWith("seen/")).forEach(k => {
@@ -241,10 +248,25 @@ async function snapshot(store, code, meta, viewer, since) {
 
   const [state, draft] = await Promise.all([
     store.get(K.state(code), { type: "json" }),
-    store.get(K.draft(code), { type: "json" })
+    ensemble ? null : store.get(K.draft(code), { type: "json" })
   ]);
   const st = state || { phase: "lobby", step: 0, revealed: {} };
   const now = Date.now();
+
+  // Every-seat exercises: each screen gets its own view, and never the
+  // raw answers of other seats. Unchanged views aren't sent again.
+  let ens = null, ensHash = "";
+  if (ensemble) {
+    const drafts = {};
+    await Promise.all(rest.filter(k => k.startsWith("d/")).map(async k => {
+      const data = await store.get(prefix + k, { type: "json" });
+      if (data) drafts[k.slice(2)] = data;
+    }));
+    const role = viewer.kind === "player" ? roleOf(holders, viewer.id) : viewer.kind;
+    const view = buildView(ENSEMBLES[meta.scenario], st, commits, drafts, holders, { kind: viewer.kind, role });
+    ensHash = viewHash(view);
+    if (haveView !== ensHash) ens = view;
+  }
   return {
     ok: true,
     code,
@@ -260,9 +282,45 @@ async function snapshot(store, code, meta, viewer, since) {
     messageCount: messageKeys.length,
     cursor: messageKeys.length ? messageKeys[messageKeys.length - 1] : "",
     draft: draft && draft.step === st.step ? draft : null,
-    commits,
+    commits: ensemble ? {} : commits,
+    ensemble,
+    ens,
+    ensHash,
     you: viewer
   };
+}
+
+/* ---------------- every seat decides ---------------- */
+
+async function requireSeat(store, code, body, meta) {
+  const player = await requirePlayer(store, code, body);
+  const seat = roleOf(await seatHolders(store, code, meta), player.id);
+  if (seat === "observer") fail(403, "not_seated", "Observers don't commit decisions. Take an open seat to decide.");
+  return { player, seat };
+}
+
+/* One seat's answer for the step the room is on. The earliest commit
+   for that seat counts; the facilitator can reopen it. */
+async function commitSeat(store, body, code, meta) {
+  const { player, seat } = await requireSeat(store, code, body, meta);
+  const def = ENSEMBLES[meta.scenario];
+  const state = await store.get(K.state(code), { type: "json" });
+  if (!state || state.phase !== "play") fail(409, "not_playing", "The facilitator hasn't opened a step.");
+  const step = def.steps[state.step];
+  if (!step || body.stepId !== step.id) fail(409, "old_step", "The facilitator has moved to another step.");
+  const checked = validateCommit(def, step.id, seat, body.values);
+  if (typeof checked === "string") fail(400, "incomplete", checked);
+  const prefix = K.commitPrefix(code, commitId(step.id, seat));
+  if ((await listKeys(store, prefix)).length) fail(409, "already_committed", "Your answer for this step is already committed.");
+  const at = Date.now();
+  const key = K.commit(code, commitId(step.id, seat), at, newId());
+  await store.setJSON(key, { step: state.step, values: cleanValues(checked.values), at, by: player.id });
+  await sleep(SETTLE_MS);
+  const first = (await listKeys(store, prefix))[0];
+  if (first !== key) { await store.delete(key); fail(409, "already_committed", "Your answer for this step is already committed."); }
+  await store.delete(K.seatDraft(code, seat));
+  await markSeen(store, code, player.id);
+  return { ok: true };
 }
 
 /* ---------------- the actions ---------------- */
@@ -285,9 +343,9 @@ const actions = {
   },
 
   async join(store, body, code, meta) {
-    const role = ALL_ROLES.includes(body.role) ? body.role : "observer";
+    const role = rolesFor(meta.scenario).includes(body.role) ? body.role : "observer";
     if ((await listKeys(store, `r/${code}/p/`)).length >= MAX_PLAYERS) fail(409, "room_full", "This room is full.");
-    if (role !== "observer" && (await seatHolders(store, code))[role]) fail(409, "seat_taken", "Someone already has that seat. Pick another.");
+    if (role !== "observer" && (await seatHolders(store, code, meta))[role]) fail(409, "seat_taken", "Someone already has that seat. Pick another.");
     const id = newId(), key = newKey();
     await store.setJSON(K.player(code, id), { id, keyHash: hash(key), name: cleanName(body.name), joinedAt: Date.now() });
     if (!(await claimSeat(store, code, id, role))) {
@@ -298,9 +356,9 @@ const actions = {
     return { ok: true, playerId: id, playerKey: key, role, scenario: meta.scenario };
   },
 
-  async seat(store, body, code) {
+  async seat(store, body, code, meta) {
     const player = await requirePlayer(store, code, body);
-    const role = ALL_ROLES.includes(body.role) ? body.role : "observer";
+    const role = rolesFor(meta.scenario).includes(body.role) ? body.role : "observer";
     if (!(await claimSeat(store, code, player.id, role))) fail(409, "seat_taken", "Someone already has that seat. Pick another.");
     await releaseSeats(store, code, player.id, role);
     await markSeen(store, code, player.id);
@@ -313,12 +371,12 @@ const actions = {
     return { ok: true };
   },
 
-  async post(store, body, code) {
+  async post(store, body, code, meta) {
     const player = await requirePlayer(store, code, body);
     const text = cleanText(body.text, MAX_POST).trim();
     if (!text) fail(400, "empty", "Write something first.");
     if ((await listKeys(store, `r/${code}/m/`)).length >= MAX_MESSAGES) fail(429, "too_many", "This room has reached its message limit.");
-    const holders = await seatHolders(store, code);
+    const holders = await seatHolders(store, code, meta);
     const step = await currentStep(store, code);
     const at = Date.now();
     // The seat and step at the moment of posting, so the AAR credits the right
@@ -330,14 +388,21 @@ const actions = {
     return { ok: true };
   },
 
-  async draft(store, body, code) {
-    const player = await requireEllis(store, code, body);
+  async draft(store, body, code, meta) {
+    if (isEnsemble(meta.scenario)) {
+      const { player, seat } = await requireSeat(store, code, body, meta);
+      if (!validStepId(body.stepId)) fail(400, "bad_step", "Unknown step.");
+      await store.setJSON(K.seatDraft(code, seat), { stepId: body.stepId, values: cleanValues(body.values), at: Date.now(), by: player.id });
+      return { ok: true };
+    }
+    const player = await requireEllis(store, code, body, meta);
     await store.setJSON(K.draft(code), { step: validStep(body.step) ? body.step : -1, values: cleanValues(body.values), at: Date.now(), by: player.id });
     return { ok: true };
   },
 
-  async commit(store, body, code) {
-    const player = await requireEllis(store, code, body);
+  async commit(store, body, code, meta) {
+    if (isEnsemble(meta.scenario)) return commitSeat(store, body, code, meta);
+    const player = await requireEllis(store, code, body, meta);
     const state = await store.get(K.state(code), { type: "json" });
     if (!state || state.phase !== "play") fail(409, "not_playing", "The facilitator hasn't opened a step.");
     if (!validStepId(body.stepId)) fail(400, "bad_step", "Unknown step.");
@@ -358,14 +423,15 @@ const actions = {
     let viewer = { kind: "guest" };
     if (body.facKey) { requireFacilitator(meta, body); viewer = { kind: "facilitator" }; }
     else if (body.playerId) { const p = await requirePlayer(store, code, body); viewer = { kind: "player", id: p.id }; }
-    return snapshot(store, code, meta, viewer, body.since);
+    return snapshot(store, code, meta, viewer, body.since, body.haveView);
   },
 
   /* ---- the facilitator's controls ---- */
   async control(store, body, code, meta) {
     requireFacilitator(meta, body);
     const type = String(body.type || "");
-    const stepCount = Math.min(MAX_STEPS, Math.max(1, Number(body.stepCount) || MAX_STEPS));
+    const stepCount = isEnsemble(meta.scenario) ? ENSEMBLES[meta.scenario].steps.length
+      : Math.min(MAX_STEPS, Math.max(1, Number(body.stepCount) || MAX_STEPS));
     const setState = async change => {
       const s = (await store.get(K.state(code), { type: "json" })) || { phase: "lobby", step: 0, revealed: {} };
       const next = change({ ...s, revealed: { ...(s.revealed || {}) }, stepOpenedAt: { ...(s.stepOpenedAt || {}) } }) || s;
@@ -385,14 +451,26 @@ const actions = {
     }
     else if (type === "unlock") {
       if (!validStepId(body.stepId)) fail(400, "bad_step", "Unknown step.");
-      await deleteAll(store, K.commitPrefix(code, body.stepId), false);
-      await setState(s => { delete s.revealed[body.stepId]; return s; });
+      if (isEnsemble(meta.scenario)) {
+        // Reopens one seat's answer; the others stand.
+        const seat = String(body.role || "");
+        if (!seatsFor(meta.scenario).includes(seat)) fail(400, "bad_role", "Unknown seat.");
+        const prefix = K.commitPrefix(code, commitId(body.stepId, seat));
+        const first = (await listKeys(store, prefix))[0];
+        const old = first ? await store.get(first, { type: "json" }) : null;
+        await deleteAll(store, prefix, false);
+        // The old answer comes back as a draft, so the player edits instead of retyping.
+        if (old) await store.setJSON(K.seatDraft(code, seat), { stepId: body.stepId, values: old.values || {}, at: Date.now(), by: old.by });
+      } else {
+        await deleteAll(store, K.commitPrefix(code, body.stepId), false);
+        await setState(s => { delete s.revealed[body.stepId]; return s; });
+      }
     }
     else if (type === "end") await setState(s => { s.phase = "done"; s.endedAt = Date.now(); return s; });
     else if (type === "reopen") await setState(s => { s.phase = "play"; return s; });
     else if (type === "free") {
       const role = String(body.role || "");
-      if (!SEATS.includes(role)) fail(400, "bad_role", "Unknown seat.");
+      if (!seatsFor(meta.scenario).includes(role)) fail(400, "bad_role", "Unknown seat.");
       await deleteAll(store, K.seatPrefix(code, role), false);
     }
     else if (type === "post") {
@@ -407,7 +485,7 @@ const actions = {
       return { ok: true, closed: true };
     }
     else fail(400, "bad_control", "Unknown control.");
-    return snapshot(store, code, meta, { kind: "facilitator" }, body.since);
+    return snapshot(store, code, meta, { kind: "facilitator" }, body.since, body.haveView);
   }
 };
 

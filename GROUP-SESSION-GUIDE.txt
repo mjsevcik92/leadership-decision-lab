@@ -1,5 +1,43 @@
 Leadership Decision Lab: how a group session runs
-(Pilot: Exercise 7, Who Owns It. About 45 to 60 minutes.)
+
+There are two group exercises. The facilitator picks one when starting a
+session:
+- The Surge (Group exercise 1): every seat decides and is assessed. About 60
+  to 75 minutes. See "THE SURGE" below.
+- Who Owns It (Exercise 7): MAJ Ellis decides for the group. About 45 to 60
+  minutes. The rest of this guide, from "WHO'S WHO", describes it.
+
+THE SURGE: HOW IT RUNS
+Seats: LTC Marcus Bell (leads the surge), MAJ Sarah Whitaker (1st Brigade),
+MAJ Chris Nolan (2d Brigade, deploying) and MAJ Emily Chen (3d Brigade).
+Anyone else joins as an observer. Fill all four seats if you can: an open
+seat has no answers and no scorecard.
+1. Start: press "Start The Surge", share the code, wait for four seats, then
+   "Start: open the first step".
+2. Each step (three decision points: Thursday's call, Friday's plan,
+   Tuesday when it's behind): everyone reads the shared inject, and each
+   player reads their own private notes and, on some steps, a private
+   inject. The group talks in the discussion box or out loud.
+3. Each seated player types and commits their own answer. Nobody sees the
+   others' answers. Your screen shows every draft as it's typed, every
+   committed answer and every seat's feedback, marked "Only you see this".
+   The "Where everyone is" row shows who has committed.
+4. Press "Show everyone's answers and feedback". Each player then sees the
+   other seats' answers and only their own feedback. Talk it through.
+5. Open the next step. What seats committed shapes what happens next: the
+   Friday inject repeats Thursday's offers, and Tuesday's numbers follow
+   LTC Bell's plan and whether MAJ Nolan gave the real count.
+   "Let [seat] change this answer" reopens one seat's answer, filled in with
+   what they wrote, so they can edit it.
+6. The last step is each seat's own AAR: sustain, improve, and what someone
+   else knew that they needed sooner. Then press "End and show the AAR".
+At the end every screen shows: who carried the surge, every seat's AAR
+answers, how the group talked, and which private facts came out before the
+seat that knew them committed. Each player sees their own scorecard; you see
+all four. The scorecards check keywords and choices, so use each line as a
+debrief question, not a grade.
+
+EXERCISE 7, WHO OWNS IT
 
 WHO'S WHO
 - Facilitator: runs the session from their own screen. Doesn't take a seat.

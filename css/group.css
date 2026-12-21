@@ -137,3 +137,26 @@
   padding: .7rem 1.1rem; border-radius: 6px; border: 1px solid var(--gold); box-shadow: var(--shadow); z-index: 50; max-width: 90vw;
 }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- every seat decides (The Surge) ---------- */
+.e-start-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.e-start { background: var(--off-white); border-radius: 8px; padding: 1rem 1.1rem; border-top: 4px solid var(--gold); display: flex; flex-direction: column; }
+.e-start h4 { margin: .2rem 0 .4rem; color: var(--navy); font-size: 1.25rem; }
+.e-start p { margin: 0 0 .8rem; }
+.e-start button { margin-top: auto; align-self: flex-start; }
+.e-status { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.e-chip { display: grid; padding: .4rem .7rem; border-radius: 6px; background: var(--off-white); border-left: 4px solid var(--muted); min-width: 9rem; }
+.e-chip strong { color: var(--navy); font-size: .92rem; }
+.e-chip span { font-size: .82rem; color: var(--muted); }
+.e-chip.done { border-left-color: #32745b; background: #eef6f1; }
+.e-chip.done span { color: #32745b; }
+.e-chip.deciding { border-left-color: var(--gold); }
+.e-chip.open { opacity: .6; }
+.e-others { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; margin-top: .6rem; }
+.e-other { background: var(--off-white); border-radius: 6px; padding: .7rem .9rem; margin: .5rem 0; }
+.e-other .section-label { margin: 0 0 .4rem; }
+.e-private-inject { border-left-color: var(--gold) !important; }
+.e-seat-card { border-top: 4px solid var(--blue); }
+.e-seat-card.open { border-top-color: var(--muted); opacity: .85; }
+.e-scorecards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.e-scorecard { background: var(--off-white); border-radius: 6px; padding: .8rem 1rem; }
