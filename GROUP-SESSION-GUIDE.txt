@@ -103,6 +103,9 @@ DURING EACH STEP (7 steps)
    "Let Ellis change the answer" reopens the step.
 
 AT THE END
+Every group AAR ends with two readings from the reading library (library.html).
+They make a good assignment for after the session.
+
 - The last step is a private journal. Each player's journal stays on their
   own screen and isn't sent anywhere.
 - Press "End and show the AAR". Every screen shows:

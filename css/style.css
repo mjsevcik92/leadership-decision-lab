@@ -544,3 +544,24 @@ footer {
   .progress-text { flex-direction: column; gap: .1rem; }
   .progress-now { white-space: normal; }
 }
+
+/* ---------- v14: reading library and further reading ---------- */
+.lab-readings { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.stage-card.lab-readings { border-top: 5px solid var(--gold); margin-top: 1.2rem; }
+.reading-list { list-style: none; padding: 0; margin: .5rem 0 .8rem; }
+.reading-item { padding: .7rem 0; border-bottom: 1px solid var(--border); }
+.reading-item:last-child { border-bottom: 0; }
+.reading-item.short { padding: .35rem 0; border-bottom: 0; }
+.reading-item p { margin: .15rem 0; }
+.reading-cite a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.reading-cite a:hover { color: var(--navy); }
+.reading-why, .reading-supports { font-size: .95rem; }
+.reading-meta { font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; }
+.reading-badge { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .03em; padding: .05rem .45rem; border-radius: 3px; border: 1px solid var(--border); color: var(--muted); background: white; }
+.reading-badge.army { border-color: var(--gold); color: var(--navy); background: #fbf3dc; }
+.lib-heading { margin: 1.6rem 0 .6rem; }
+.lib-exercise { margin-bottom: 1rem; }
+.lib-lesson { padding: .5rem 0; border-bottom: 1px solid var(--border); }
+.lib-lesson:last-child { border-bottom: 0; }
+.lib-lesson h4 { margin: .2rem 0; }
+.lib-panel .stage-card { margin-bottom: 1rem; }

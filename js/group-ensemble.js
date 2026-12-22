@@ -428,5 +428,6 @@ function eRenderAAR(main, facilitator) {
       <div class="feedback-principle"><strong>For the debrief</strong>${(view.debrief || []).map(q => `<p>${q}</p>`).join("")}</div>
     </section>
     <details class="stage-card g-earlier"><summary>Every decision, step by step</summary>${byStep}</details>
-    <details class="stage-card g-earlier"><summary>What each seat knew (all private notes)</summary>${knew}</details>`;
+    <details class="stage-card g-earlier"><summary>What each seat knew (all private notes)</summary>${knew}</details>
+    ${typeof labReadingsHTML === "function" ? labReadingsHTML("group:" + (snap.scenario || ""), { className: "stage-card" }) : ""}`;
 }

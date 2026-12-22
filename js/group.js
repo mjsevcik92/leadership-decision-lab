@@ -291,7 +291,7 @@ function gShowHome(message) {
         <h2>Play an exercise together, each on your own screen.</h2>
         <p class="lead">One person facilitates. Everyone else joins with the room code and takes a seat in the scenario.</p>
         <p>Each seat sees private notes the others don't. The group talks it through in the discussion box, and the AAR at the end shows what was decided and what information came out along the way.</p>
-        <p class="small-text">Four group exercises: The Surge, The Packet That Went Out Wrong and What Kim Saw, where all four seats make and commit their own decisions, and Exercise 7, Who Owns It, where MAJ Ellis decides for the group.</p>
+        <p class="small-text">Four group exercises: The Surge, The Packet That Went Out Wrong and What Kim Saw, where all four seats make and commit their own decisions, and Exercise 7, Who Owns It, where MAJ Ellis decides for the group. Each debrief ends with readings from the <a href="library.html">reading library</a>.</p>
       </div>
       <aside class="principles-card g-join-card">
         <p class="section-label">JOIN A SESSION</p>
@@ -1091,6 +1091,7 @@ function gRenderAAR(main, facilitator) {
     </section>
     ${groupPanel}
     ${notes}
+    ${typeof labReadingsHTML === "function" ? labReadingsHTML("group:" + (snap.scenario || "s07-who-owns-it"), { className: "stage-card" }) : ""}
     ${facilitator ? `<p class="small-text">Players' journal entries stay on their own screens and aren't shown here.</p>` : ""}`;
 
   // The solo AAR has a reflection card; in a group it shows only this player's own.

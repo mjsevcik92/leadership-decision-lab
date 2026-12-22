@@ -1,4 +1,4 @@
-Leadership Decision Lab — World Hub v13 (three group exercises where every seat decides)
+Leadership Decision Lab — World Hub v14 (reading library added)
 
 HOW TO OPEN
 Unzip the folder and keep its folders together (css, js, scenarios, portraits,
@@ -6,6 +6,22 @@ img, fonts). Open index.html in Chrome. No server or internet connection needed.
 All 40 portraits are already in the portraits folder, so there's nothing to copy.
 The solo Lab works exactly as before. Only the group session needs the Lab to be
 online (see below).
+
+NEW IN v14
+- Reading library. Every exercise's debrief, solo and group, now ends with two
+  free readings from the leadership library, Army-site readings first. A new
+  page, library.html (the "Reading library" button on the home page), lists all
+  54 readings three ways: by exercise, by course lesson and by topic.
+- Readings on Army sites (Army University Press, The Army Lawyer, Army War
+  College Press, Army.mil, DTIC) are marked "Army site". Outside sites may be
+  blocked on the Army network. Every link was checked on 22 Dec 2026.
+- The list lives in js/readings-data.js, built from the library's Markdown list
+  by dev/build-readings.mjs. To change readings, edit the list and run:
+    node dev/build-readings.mjs readings-for-lab.md dev/readings-verified-urls.txt
+  Only links listed in dev/readings-verified-urls.txt are kept, so add a new
+  link there after you've opened it.
+- Everything here is static, so it also works from the unzipped folder and on
+  a static host.
 
 NEW IN v13
 - Group exercise 3, What Kim Saw: every seat decides. SFC Wallace corrects a

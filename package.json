@@ -1,6 +1,6 @@
 {
   "name": "leadership-decision-lab",
-  "version": "13.0.0",
+  "version": "14.0.0",
   "private": true,
   "description": "Leadership Decision Lab with group sessions (The Surge, The Packet, What Kim Saw and Exercise 7, Who Owns It).",
   "type": "module",

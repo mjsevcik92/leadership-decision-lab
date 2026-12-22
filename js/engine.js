@@ -584,7 +584,8 @@ ${sp.lines.map(l => `<p>${l}</p>`).join("\n")}</div>
     if (live) this.saved.completedAt = new Date().toISOString();
     LabStore.save();
     const summary = $("scenarioSummary");
-    summary.innerHTML = this.scenario.aar(this.ctx);
+    summary.innerHTML = this.scenario.aar(this.ctx) +
+      (typeof labReadingsHTML === "function" ? labReadingsHTML("solo:" + this.scenario.id, { tag: "div" }) : "");
     summary.classList.remove("hidden");
     this.updateProgress();
     if (live) scrollToEl(summary);
