@@ -291,7 +291,7 @@ function gShowHome(message) {
         <h2>Play an exercise together, each on your own screen.</h2>
         <p class="lead">One person facilitates. Everyone else joins with the room code and takes a seat in the scenario.</p>
         <p>Each seat sees private notes the others don't. The group talks it through in the discussion box, and the AAR at the end shows what was decided and what information came out along the way.</p>
-        <p class="small-text">Three group exercises: The Surge and The Packet That Went Out Wrong, where all four seats make and commit their own decisions, and Exercise 7, Who Owns It, where MAJ Ellis decides for the group.</p>
+        <p class="small-text">Four group exercises: The Surge, The Packet That Went Out Wrong and What Kim Saw, where all four seats make and commit their own decisions, and Exercise 7, Who Owns It, where MAJ Ellis decides for the group.</p>
       </div>
       <aside class="principles-card g-join-card">
         <p class="section-label">JOIN A SESSION</p>
@@ -326,6 +326,12 @@ function gShowHome(message) {
           <h4>The Packet That Went Out Wrong</h4>
           <p>A separation packet reached the 2d Brigade commander with another Soldier's records in it. MAJ Nolan, SSG Simmons, CPT Bennett and SGT Torres each answer for their part. Four seats, 60 to 75 minutes.</p>
           <button type="button" class="primary-button" data-create="g02-the-packet">Start The Packet</button>
+        </div>
+        <div class="e-start">
+          <p class="section-label">GROUP EXERCISE 3 · EVERY SEAT DECIDES</p>
+          <h4>What Kim Saw</h4>
+          <p>SFC Wallace corrects a real mistake the wrong way, in front of the whole section. MAJ Ellis, SFC Wallace, CPT Kim and SGM Carter each decide what to do about it. Four seats, 60 to 75 minutes.</p>
+          <button type="button" class="primary-button" data-create="g03-what-kim-saw">Start What Kim Saw</button>
         </div>
         <div class="e-start">
           <p class="section-label">EXERCISE 7 · ONE DECIDER</p>

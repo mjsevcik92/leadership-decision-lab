@@ -1,4 +1,4 @@
-Leadership Decision Lab — World Hub v12 (two group exercises where every seat decides)
+Leadership Decision Lab — World Hub v13 (three group exercises where every seat decides)
 
 HOW TO OPEN
 Unzip the folder and keep its folders together (css, js, scenarios, portraits,
@@ -6,6 +6,23 @@ img, fonts). Open index.html in Chrome. No server or internet connection needed.
 All 40 portraits are already in the portraits folder, so there's nothing to copy.
 The solo Lab works exactly as before. Only the group session needs the Lab to be
 online (see below).
+
+NEW IN v13
+- Group exercise 3, What Kim Saw: every seat decides. SFC Wallace corrects a
+  real mistake (a docket notice with the wrong arraignment date) loudly, in
+  front of the Military Justice section, and PFC Lane walks out. Four seats:
+  MAJ Ellis (heard it through an open door, and had removed SFC Wallace's
+  review of docket notices), SFC Wallace (had just taken an angry call from
+  the judge's clerk), CPT Kim (heard from PFC Lane in the stairwell about
+  asking to move sections) and SGM Carter (gave SFC Wallace a second chance
+  and a warning). Three decision points: the hour after the bullpen, Friday's
+  counseling and conversations, and the next mistake two weeks later.
+  Topics: holding the standard, correcting without crushing, speaking up as
+  a peer and following through. It draws on the orientation's "Wallace's
+  development" storyline. PFC Lane is added for this exercise; there is no
+  facilitator guide for it yet.
+- New files: netlify/lib/scenarios/g03-what-kim-saw.mjs and
+  dev/simulate-kim.mjs.
 
 NEW IN v12
 - Group exercise 2, The Packet That Went Out Wrong: every seat decides. A
@@ -80,7 +97,8 @@ Then open http://localhost:8888/group.html in several browser windows (use
 private windows so each one is a different player). "node dev/simulate.mjs"
 runs the 6-player test of Who Owns It, and "node dev/simulate-surge.mjs"
 runs the 4-seat test of The Surge, and "node dev/simulate-packet.mjs" the
-4-seat test of The Packet That Went Out Wrong.
+4-seat test of The Packet That Went Out Wrong, and "node dev/simulate-kim.mjs"
+the 4-seat test of What Kim Saw.
 
 PUTTING IT ONLINE
 The live Lab is a Netlify site connected to the private GitHub repository

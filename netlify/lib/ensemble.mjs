@@ -17,9 +17,10 @@
 import { createHash } from "node:crypto";
 import surge from "./scenarios/g01-the-surge.mjs";
 import packet from "./scenarios/g02-the-packet.mjs";
+import kimSaw from "./scenarios/g03-what-kim-saw.mjs";
 import { stripTags } from "./ensemble-kit.mjs";
 
-export const ENSEMBLES = { [surge.id]: surge, [packet.id]: packet };
+export const ENSEMBLES = { [surge.id]: surge, [packet.id]: packet, [kimSaw.id]: kimSaw };
 export const isEnsemble = (id) => Object.prototype.hasOwnProperty.call(ENSEMBLES, id);
 export const seatIds = (id) => ENSEMBLES[id].seats.map(s => s.id);
 export const commitId = (stepId, seat) => `${stepId}__${seat}`;
