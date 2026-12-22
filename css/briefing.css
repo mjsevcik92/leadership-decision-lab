@@ -296,3 +296,4 @@ footer {
 /* v14: reading library headings sit on the dark background */
 .lib-heading { color: var(--gold-light); }
 .lib-panel > .small-text { color: var(--on-dark-muted); }
+.hero-card a:not([class]) { color: var(--gold-light); }
