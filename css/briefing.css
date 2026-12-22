@@ -292,3 +292,7 @@ footer {
   .crest { width: 36px; }
   .topbar h1 { font-size: 1.35rem; }
 }
+
+/* v14: reading library headings sit on the dark background */
+.lib-heading { color: var(--gold-light); }
+.lib-panel > .small-text { color: var(--on-dark-muted); }

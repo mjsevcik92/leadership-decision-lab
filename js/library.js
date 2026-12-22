@@ -41,8 +41,7 @@
     </article>`;
   document.getElementById("libExercise").innerHTML = `
     <h3 class="lib-heading">Solo exercises</h3>${solo.map(exCard).join("")}
-    <h3 class="lib-heading">Group exercises</h3>${group.map(exCard).join("")}
-    ${D.gap ? `<p class="small-text">${esc(D.gap)}</p>` : ""}`;
+    <h3 class="lib-heading">Group exercises</h3>${group.map(exCard).join("")}`;
 
   const COURSE_NAMES = { OBC: "OBC lessons", OED: "OED lessons", RTA: "RTA lessons", HTA: "HTA lessons", GDP: "GDP", Other: "Other uses" };
   document.getElementById("libLesson").innerHTML = D.lessons.map(g => `
